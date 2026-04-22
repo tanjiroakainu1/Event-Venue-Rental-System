@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
+import { DeveloperCreditMuted } from '../components/DeveloperCredit'
 import {
   ADMIN_EMAIL,
   DEFAULT_CUSTOMER_EMAIL,
@@ -286,10 +287,16 @@ export function AuthPage() {
                 ← Back to home
               </Link>
             </p>
+            <div className="mt-6 border-t border-slate-200/80 pt-5 dark:border-slate-600/60">
+              <DeveloperCreditMuted />
+              <p className="mt-2 text-center text-[11px] text-slate-400 dark:text-slate-500">
+                Demo sessions are stored locally in this browser.
+              </p>
+            </div>
           </div>
 
-          <p className="mt-8 text-center text-xs text-slate-500 dark:text-slate-500 lg:hidden">
-            Event Venue Rental System · secure session stored locally in this demo
+          <p className="mt-6 text-center text-xs text-slate-500 lg:hidden dark:text-slate-500">
+            Secure local demo — data stays on this device.
           </p>
         </div>
       </div>

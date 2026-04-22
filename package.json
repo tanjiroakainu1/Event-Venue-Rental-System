@@ -1,7 +1,9 @@
 {
-  "name": "project000000",
+  "name": "event-venue-rental-system",
   "private": true,
   "version": "0.0.0",
+  "description": "Event Venue Rental System — React, TypeScript, Tailwind. By Raminder Jangao.",
+  "author": "Raminder Jangao",
   "type": "module",
   "scripts": {
     "dev": "vite",

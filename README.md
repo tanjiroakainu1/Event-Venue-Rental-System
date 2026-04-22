@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# Event Venue Rental System (EVRS)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack-style **React + TypeScript + Tailwind** demo for managing event venues, customer bookings, and users — with separate **admin** and **customer** areas, unified login/registration, and a floating AI assistant (OpenRouter).
 
-Currently, two official plugins are available:
+**Developer:** [Raminder Jangao](https://github.com/tanjiroakainu1)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Unified auth (customer registration; admin uses seeded credentials)
+- Admin: venues CRUD, booking approve/reject, user management, profile & password
+- Customer: browse venues, request rentals with date/time, track booking status
+- Public home page, gray theme, particles, responsive layouts
+- Optional AI chat via `VITE_OPENROUTER_API_KEY` in `.env.local`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quick start
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Optional: add `.env.local` with your OpenRouter variables for the AI assistant.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run preview
 ```
+
+## Environment
+
+Create `.env.local` (not committed — see `.gitignore`):
+
+```env
+VITE_OPENROUTER_API_KEY=your_key
+VITE_OPENROUTER_MODEL=openai/gpt-4o-mini
+```
+
+## Tech stack
+
+- [Vite](https://vitejs.dev/) · [React 19](https://react.dev/) · [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS v4](https://tailwindcss.com/) · [React Router](https://reactrouter.com/)
+
+## Deploy
+
+The repo includes `vercel.json` for SPA rewrites on [Vercel](https://vercel.com/).
+
+---
+
+_Crafted by **Raminder Jangao**._

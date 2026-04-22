@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { DeveloperCreditHome } from '../components/DeveloperCredit'
 import { useAuth } from '../context/useAuth'
 
 const highlights = [
@@ -157,11 +158,19 @@ export function HomePage() {
           </>
         )}
 
-        <footer className="mt-12 border-t border-white/10 pt-6 text-center text-xs leading-relaxed text-slate-500 sm:mt-16 sm:pt-8 sm:text-left sm:text-sm">
-          <p className="break-words">
-            Admin demo account: <span className="font-mono text-slate-400">admin@gmail.com</span> · Customer accounts via
-            Register tab.
-          </p>
+        <footer className="mt-12 border-t border-white/10 pt-6 sm:mt-16 sm:pt-8">
+          <div className="flex flex-col gap-8 sm:gap-10">
+            <DeveloperCreditHome />
+            <div className="text-center text-xs leading-relaxed text-slate-500 sm:text-left sm:text-sm">
+              <p className="break-words">
+                Demo admin: <span className="font-mono text-slate-400">admin@gmail.com</span>
+                <span className="mx-1.5 text-slate-600" aria-hidden>
+                  ·
+                </span>
+                Customer accounts via Register.
+              </p>
+            </div>
+          </div>
         </footer>
       </div>
     </div>
